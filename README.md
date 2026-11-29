@@ -9,6 +9,21 @@ The repository also includes **Reading the Rivals**, a business case study on wh
 
 ---
 
+## Why I built this
+
+I'm a software engineer with an MBA in marketing, and I started with one honest question: **can RAG make strategy and management workflows easier and more efficient?**
+
+Much strategy work begins with reading: earnings calls, annual reports and market research, followed by the slow job of comparing them and turning them into a slide someone can act on. RAG is good at finding, comparing and citing, so I wanted to test it on a real workflow instead of a demo. I picked competitor analysis for a category marketing team because the sources are public and the questions are concrete.
+
+What I've found so far:
+
+- **It helps with the reading.** A question that would take an analyst hours across many transcripts gets a cited first draft in about a minute, comparing rivals or years side by side.
+- **It only helps when it's checked.** The model made convincing mistakes, such as crediting a brand to the wrong company or answering a cereal question with toothpaste evidence. What made the output usable was code that checks quotes, figures and attribution, plus a person reviewing the sources.
+- **It doesn't replace judgement.** It can tell you what a rival said. Deciding what to do about it is still a management call.
+- **The hard part wasn't the code.** It was deciding which questions a brand team actually needs answered, and which ones the tool should refuse.
+
+So my answer so far is: yes, for the reading, comparing and citing that slow strategy work down, as long as the tool is scoped carefully and its output is checked. This is a prototype on public research data, not a product. If you work in brand, category or strategy roles, I'd like to hear where a tool like this would help you, and where it would get in the way.
+
 ## Why category marketing needs this
 
 Category plans depend on what rivals will do next: their prices, promotions, launches and how much they spend behind their brands. Listed competitors explain most of this every quarter on their earnings calls, which are public and free. The problem isn't getting hold of the information. It's finding the time to use it:
