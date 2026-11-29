@@ -1,0 +1,13 @@
+# Installed automatically by notebook cell 0.1 on Google Colab.
+# Ollama (https://ollama.com) is installed and started by cell 0.4.
+langchain
+langchain-core
+langchain-ollama
+langchain-community
+langchain-huggingface
+rank_bm25
+langsmith
+pandas
+pyarrow
+huggingface_hub
+sentence-transformers
