@@ -109,6 +109,29 @@ The notebook's **Part D** evaluates the system in three ways:
 
 During development, the notebook logic was also tested offline against synthetic transcripts and a deliberately misbehaving stand-in model (35 checks).
 
+### Results (notebook run, December 2026; Qwen3 8B on a free Colab T4)
+
+**Golden set (8 questions):** routing, company coverage and filter compliance were all **8/8 (100%)**, mean term precision was **0.79**, and the out-of-scope refusal check (Unilever) **passed**.
+
+**Ablation:**
+
+| Setting | companies_ok | filters_ok | term_precision |
+| --- | --- | --- | --- |
+| Full pipeline | 1.00 | 1.00 | 0.79 |
+| Vector search only (no BM25) | 1.00 | 1.00 | 0.75 |
+| BM25 only (no vectors) | 1.00 | 1.00 | 0.81 |
+| No Multi-Query rewrites | 1.00 | 1.00 | 0.81 |
+| No balanced retrieval | **0.88** | 1.00 | 0.79 |
+
+**Full briefs (3 questions):** 22–36 seconds each. On the price-and-volume brief, the verifier confirmed 14 of 19 quotations and caught 5 that did not match the transcript word for word; it also flagged 2 unsourced points. No invalid citations or unsupported figures were found.
+
+**What this shows, honestly:**
+
+- **Balanced retrieval clearly matters:** without it, one rival disappeared from one comparison, the crowding-out problem it is designed to prevent.
+- **Verification catches real errors** on real calls, not just on test data.
+- **The other ablation differences are noise.** With 8 questions, 0.02 in term precision is one or two passages, and the metric favours exact keywords. Three of the four metrics hit 100% almost everywhere, so the golden set is too easy to separate the techniques. A larger, harder test set is the next step.
+- **Code checks wording, not meaning.** In one brief, a concern raised by an *analyst* on a P&G call was later presented as the company's own view. That is why a person still reviews the cited passages.
+
 ## The case study
 
 [**Reading the Rivals: Should Colgate-Palmolive Build an AI Assistant for Competitor Intelligence?**](case-study/Reading_the_Rivals_Case.pdf) is a decision-focused business case for MBA and executive courses in marketing strategy, competitive strategy and AI for managers. It has three parts:
